@@ -1,0 +1,17 @@
+{
+  "name": "Hitendra Kale — Full-Stack Developer",
+  "short_name": "Hitendra Kale",
+  "description": "Portfolio of Hitendra Kale — full-stack developer (Java, Spring Boot, React).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060608",
+  "theme_color": "#060608",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

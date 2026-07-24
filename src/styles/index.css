@@ -1,0 +1,463 @@
+/* ============================================================================
+   Portfolio — Global Stylesheet & Design System
+   Tailwind CSS v4 (CSS-first config). Semantic tokens flip between themes.
+   ========================================================================== */
+
+@import 'tailwindcss';
+
+/* Self-hosted variable fonts (no layout shift, no external request) */
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/sora';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Theme is controlled via [data-theme] on <html>. Dark is the default. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/* ----------------------------------------------------------------------------
+   Theme tokens — raw values. Dark is the baseline; light overrides below.
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --background: #060608;
+  --background-2: #0a0a0f;
+  --card: #0d0d13;
+  --card-2: #101018;
+
+  --foreground: #ededf2;
+  --muted-foreground: #9a9aab;
+  --subtle: #66667a;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  --primary: #7c6cff;
+  --primary-bright: #a091ff;
+  --primary-foreground: #ffffff;
+  --secondary: #22d3ee;
+  --tertiary: #f472b6;
+
+  --ring: rgba(124, 108, 255, 0.55);
+  --glow: rgba(124, 108, 255, 0.35);
+
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --background: #f7f7fa;
+  --background-2: #ffffff;
+  --card: #ffffff;
+  --card-2: #fbfbfd;
+
+  --foreground: #0a0a12;
+  --muted-foreground: #4a4a57;
+  --subtle: #77778a;
+
+  --border: rgba(10, 10, 25, 0.1);
+  --border-strong: rgba(10, 10, 25, 0.16);
+
+  --primary: #6a4dff;
+  --primary-bright: #7c5cff;
+  --primary-foreground: #ffffff;
+  --secondary: #0891b2;
+  --tertiary: #db2777;
+
+  --ring: rgba(106, 77, 255, 0.5);
+  --glow: rgba(106, 77, 255, 0.25);
+
+  --grid-line: rgba(10, 10, 25, 0.045);
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(10, 10, 25, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.8);
+}
+
+/* ----------------------------------------------------------------------------
+   Map tokens into Tailwind's theme so utilities like `bg-background`,
+   `text-muted-foreground`, `border-border`, `text-primary` work everywhere.
+   `inline` keeps them referencing the live CSS vars (so they react to theme).
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-background-2: var(--background-2);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-primary: var(--primary);
+  --color-primary-bright: var(--primary-bright);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-tertiary: var(--tertiary);
+  --color-ring: var(--ring);
+
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --font-display: 'Sora Variable', 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  --shadow-glow: 0 0 40px -10px var(--glow);
+  --shadow-card: 0 20px 50px -20px rgba(0, 0, 0, 0.5);
+
+  /* Animations exposed as `animate-*` utilities */
+  --animate-gradient: gradient-shift 8s ease infinite;
+  --animate-aurora: aurora 22s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-blob: blob 20s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 40s linear infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+  --animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
+  --animate-grid-flow: grid-flow 24s linear infinite;
+  --animate-scroll-hint: scroll-hint 2s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translate(4%, -6%) rotate(40deg) scale(1.15);
+  }
+  66% {
+    transform: translate(-4%, 4%) rotate(-30deg) scale(0.95);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+@keyframes blob {
+  0%,
+  100% {
+    border-radius: 42% 58% 63% 37% / 45% 42% 58% 55%;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    border-radius: 60% 40% 33% 67% / 58% 63% 37% 42%;
+    transform: translate(3%, -4%) rotate(60deg);
+  }
+  66% {
+    border-radius: 35% 65% 55% 45% / 40% 50% 50% 60%;
+    transform: translate(-3%, 3%) rotate(-40deg);
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+@keyframes grid-flow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 -60px;
+  }
+}
+@keyframes scroll-hint {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Base layer
+   -------------------------------------------------------------------------- */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv01', 'cv11';
+    letter-spacing: -0.011em;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--foreground);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 40%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+    border: 2px solid var(--background);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Reusable component utilities
+   -------------------------------------------------------------------------- */
+@layer utilities {
+  /* Glassmorphism surface */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid var(--glass-border);
+  }
+
+  /* Gradient text (brand aurora) */
+  .text-gradient {
+    background: linear-gradient(
+      110deg,
+      var(--primary-bright) 0%,
+      var(--secondary) 50%,
+      var(--tertiary) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .text-gradient-animated {
+    background: linear-gradient(
+      110deg,
+      var(--primary-bright),
+      var(--secondary),
+      var(--tertiary),
+      var(--primary-bright)
+    );
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: gradient-shift 6s ease infinite;
+  }
+
+  /* Thin gradient hairline border via mask */
+  .border-gradient {
+    position: relative;
+  }
+  .border-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      var(--primary),
+      transparent 40%,
+      transparent 60%,
+      var(--secondary)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Fade edges (for marquees / scroll areas) */
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+
+  /* Dotted / grid backdrop */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .bg-dots {
+    background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      var(--muted-foreground) 0%,
+      var(--foreground) 50%,
+      var(--muted-foreground) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+
+  .section-padding {
+    padding-inline: clamp(1.25rem, 5vw, 6rem);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Lenis smooth scroll (recommended baseline)
+   -------------------------------------------------------------------------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Hide native cursor only once the custom cursor mounts (JS adds this class),
+   and only for precise pointers so touch devices are unaffected. */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

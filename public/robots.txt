@@ -1,0 +1,6 @@
+# https://www.robotstxt.org/
+User-agent: *
+Allow: /
+
+# TODO: update the domain below to your deployed URL
+Sitemap: https://hitendrakale.vercel.app/sitemap.xml

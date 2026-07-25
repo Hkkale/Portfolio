@@ -1,11 +1,8 @@
 /**
  * projects.js
- * Project showcase. `Jobify` is drawn directly from the resume.
- *
- * The two entries flagged `isPlaceholder: true` are scaffolding so the grid
- * looks complete — they render with a visible "Placeholder" badge.
- * TODO: Replace or delete the placeholders, and add your real GitHub / demo
- *       links + a screenshot at the `image` path (drop files in /public/projects).
+ * Project showcase. Both entries are real, with verified GitHub repos.
+ * TODO: add screenshots at the `image` paths (drop files in /public/projects)
+ *       for the nicest cards — an elegant mock preview shows until then.
  */
 export const projects = [
   {
@@ -15,67 +12,41 @@ export const projects = [
     category: 'Full-Stack Web App',
     featured: true,
     description:
-      'A secure, full-stack job portal connecting candidates and recruiters — with JWT authentication, role-based access control, and thousands of listings served from MongoDB.',
+      'A full-stack job portal where seekers browse and apply for roles while recruiters post and manage openings — with secure authentication, role-based access, and dedicated dashboards for each side.',
     features: [
-      'JWT authentication & role-based access control for 1,000+ users',
-      '15+ responsive UI components built with Mantine UI & Tailwind CSS',
-      '10,000+ job listings and 5,000+ profiles on optimized MongoDB queries',
-      'Spring Security + JPA managing 3+ distinct user roles',
+      'Secure login & registration with role-based access for seekers and recruiters',
+      'Recruiter dashboard to post, update & delete job listings',
+      'Job search, filtering, and one-click application submission',
+      'Responsive React + Redux UI over a Spring Boot & MongoDB backend',
     ],
-    stack: [
-      'React',
-      'JavaScript',
-      'Tailwind CSS',
-      'Mantine UI',
-      'Spring Boot',
-      'MongoDB',
-      'Spring Security',
-      'JWT',
-    ],
-    // TODO: add /public/projects/jobify.png (a fallback UI is shown if missing)
+    stack: ['React', 'Redux', 'JavaScript', 'Tailwind CSS', 'Spring Boot', 'Java', 'MongoDB'],
     image: '/projects/jobify.png',
     links: {
-      github: '', // TODO: add GitHub repo URL
-      demo: '', // TODO: add live demo URL
+      github: 'https://github.com/Hkkale/Job-Portal',
+      demo: 'https://jobify-frontend-qbq9.onrender.com/',
     },
     isPlaceholder: false,
   },
-
-  // ---- Placeholders below — replace with your real work ----
   {
-    id: 'placeholder-api',
-    title: 'REST API Service',
-    subtitle: 'Spring Boot Backend',
-    category: 'Backend',
+    id: 'chat-application',
+    title: 'Chat Application',
+    subtitle: 'Real-Time Messaging',
+    category: 'Full-Stack Web App',
     featured: false,
     description:
-      'Placeholder card — swap in one of your Spring Boot / microservice projects. Great spot for an API-heavy build that shows off clean architecture and testing.',
+      'A full-stack real-time chat app with WebSocket-powered messaging — a Spring Boot backend and a React frontend, persisted in MongoDB and containerized with Docker.',
     features: [
-      'Layered Spring Boot architecture with JPA/Hibernate',
-      'Documented, versioned REST endpoints',
-      'Postman collection & integration tests',
+      'Real-time messaging over WebSocket (Spring Boot 3, Java 21)',
+      'React chat interface with a clean, responsive layout',
+      'MongoDB persistence for users and messages',
+      'Dockerized backend for straightforward deployment',
     ],
-    stack: ['Java', 'Spring Boot', 'REST APIs', 'MySQL', 'Docker'],
-    image: '/projects/placeholder-api.png',
-    links: { github: '', demo: '' },
-    isPlaceholder: true,
-  },
-  {
-    id: 'placeholder-dashboard',
-    title: 'React Dashboard',
-    subtitle: 'Frontend Interface',
-    category: 'Frontend',
-    featured: false,
-    description:
-      'Placeholder card — add a polished React project here (a dashboard, tool, or client site) to showcase your front-end and UI/UX strengths.',
-    features: [
-      'Component-driven React architecture',
-      'Responsive layouts with Tailwind CSS',
-      'Data fetching from REST APIs',
-    ],
-    stack: ['React', 'JavaScript', 'Tailwind CSS', 'Material-UI'],
-    image: '/projects/placeholder-dashboard.png',
-    links: { github: '', demo: '' },
-    isPlaceholder: true,
+    stack: ['React', 'JavaScript', 'Spring Boot', 'Java', 'WebSocket', 'MongoDB', 'Docker'],
+    image: '/projects/chat-application.png',
+    links: {
+      github: 'https://github.com/Hkkale/Chat-Application',
+      demo: '', // no public demo yet
+    },
+    isPlaceholder: false,
   },
 ]

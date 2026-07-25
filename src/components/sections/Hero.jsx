@@ -113,11 +113,13 @@ export function Hero() {
       id="home"
       onMouseMove={onMove}
       onMouseLeave={onLeave}
-      className="relative flex min-h-screen items-center overflow-hidden pt-28 pb-16"
+      className="relative flex min-h-screen flex-col overflow-hidden pt-28 pb-0"
     >
       <Particles className="opacity-70" />
 
-      <div className="section-padding mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      {/* Content area — grows to fill and vertically centers the hero copy */}
+      <div className="relative flex flex-1 items-center">
+        <div className="section-padding mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
         {/* ---------- Left: copy ---------- */}
         <motion.div variants={container} initial="hidden" animate="visible">
           <motion.div variants={item}>
@@ -242,7 +244,7 @@ export function Hero() {
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4 }}
         aria-label="Scroll to About"
-        className="absolute bottom-28 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-subtle lg:flex"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-subtle lg:flex"
       >
         <span className="font-mono text-[0.65rem] uppercase tracking-[0.3em]">
           Scroll
@@ -251,9 +253,10 @@ export function Hero() {
           <span className="h-1.5 w-1 rounded-full bg-primary animate-scroll-hint" />
         </span>
       </motion.button>
+      </div>
 
-      {/* Tech marquee */}
-      <div className="absolute inset-x-0 bottom-0 border-y border-border bg-[var(--glass-bg)] py-4 backdrop-blur">
+      {/* Tech marquee — normal flow at the bottom with breathing room above */}
+      <div className="mt-10 border-y border-border bg-[var(--glass-bg)] py-4 backdrop-blur sm:mt-16">
         <Marquee duration={38}>
           {marqueeTech.map((t) => (
             <span

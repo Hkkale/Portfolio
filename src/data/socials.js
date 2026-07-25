@@ -13,9 +13,8 @@ import { FiMail } from 'react-icons/fi'
 export const socials = [
   {
     name: 'GitHub',
-    // TODO: replace with your actual GitHub profile URL
-    href: 'https://github.com/hitendrakale',
-    handle: '@hitendrakale',
+    href: 'https://github.com/Hkkale',
+    handle: '@Hkkale',
     icon: FaGithub,
   },
   {

@@ -6,7 +6,7 @@
 export const experience = [
   {
     company: 'Shoora Global Pvt. Ltd.',
-    role: 'Java Developer Intern',
+    role: 'Java Developer',
     period: '05/2026 — Present',
     start: '2026-05',
     location: 'Nagpur, India',

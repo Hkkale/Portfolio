@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import {
+  FiArrowUpRight,
   FiCheck,
   FiExternalLink,
   FiGithub,
   FiLock,
   FiStar,
 } from 'react-icons/fi'
-import { projects } from '@/data'
+import { projects, socials } from '@/data'
+
+const githubUrl = socials.find((s) => s.name === 'GitHub')?.href ?? 'https://github.com/Hkkale'
 import { Section } from '@/components/layout/Section'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { SpotlightCard } from '@/components/ui/SpotlightCard'
@@ -181,6 +184,31 @@ export function Projects() {
             </TiltCard>
           </Reveal>
         ))}
+
+        {/* "More on GitHub" CTA — keeps the grid balanced and points to real work */}
+        <Reveal delay={rest.length * 0.08}>
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="hover"
+            className="group flex h-full min-h-[240px] flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-border-strong bg-[var(--glass-bg)] p-8 text-center transition-colors duration-300 hover:border-primary"
+          >
+            <span className="grid h-14 w-14 place-items-center rounded-2xl border border-border bg-background text-2xl text-foreground transition-transform duration-300 group-hover:scale-110 group-hover:text-primary">
+              <FiGithub />
+            </span>
+            <div>
+              <h3 className="text-lg font-semibold">More on GitHub</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Explore my other repositories &amp; experiments
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-sm text-primary">
+              Visit profile
+              <FiArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </a>
+        </Reveal>
       </div>
     </Section>
   )
